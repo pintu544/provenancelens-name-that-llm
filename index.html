@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee9dc">
+  <title>ProvenanceLens — synthetic style lab</title>
+  <style>
+    :root{color-scheme:light;--paper:#eee9dc;--card:#f9f7f0;--ink:#20251f;--muted:#62655c;--line:#c9c5b7;--green:#315c48;--rust:#a44e35;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+    *{box-sizing:border-box}
+    body{margin:0;background-color:var(--paper);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif;background-image:radial-gradient(#38372c12 .65px,transparent .65px);background-size:6px 6px}
+    .wrap{max-width:1120px;margin:auto;padding:24px clamp(16px,4vw,48px) 54px}
+    .top{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:12px;align-items:center;flex-wrap:wrap}
+    .brand,.tag,.eyebrow,.mono,button,.metric,.rankline{font-family:var(--mono)}
+    .brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+    .tag{font-size:11px;letter-spacing:.1em;border:1px solid var(--rust);color:var(--rust);padding:4px 8px;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+    h1{font-size:clamp(34px,6vw,62px);line-height:.98;letter-spacing:-.04em;margin:30px 0 10px;max-width:720px}
+    p{margin:0}.dek{color:#55594f;max-width:650px}
+    .layout{display:grid;grid-template-columns:1.08fr .92fr;gap:16px;margin-top:28px}
+    .panel{background:var(--card);border:1px solid var(--line);padding:18px;min-width:0}
+    .eyebrow{font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+    .panel h2{font-size:20px;margin:3px 0 12px;text-wrap:balance}
+    .textarea{display:block;width:100%;min-height:190px;resize:vertical;background:#fdfcf7;border:1px solid #898a7d;padding:12px;color:var(--ink);font:15px/1.55 Georgia,serif;border-radius:0}
+    .textarea:focus-visible,button:focus-visible{outline:3px solid #315c48;outline-offset:2px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+    button{min-height:44px;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:8px 12px;font-size:11px;cursor:pointer}
+    button:hover{background:#e9e6db}.primary{background:var(--green);color:white;border-color:var(--green);font-weight:700}.primary:hover{background:#244b39}
+    .examples{margin-top:15px}.examples-title{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}.exbuttons button{min-height:36px;padding:6px 9px}
+    .verdict{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:13px;flex-wrap:wrap}
+    .verdict strong{font-size:24px;line-height:1.1;overflow-wrap:anywhere}
+    .status{font:10px var(--mono);padding:4px 7px;background:#e5e9df;color:var(--green);white-space:normal;overflow-wrap:anywhere;max-width:100%}.status.abstain{background:#f3e5df;color:var(--rust)}
+    .rankline{display:grid;grid-template-columns:minmax(128px,1.2fr) minmax(42px,1fr) 40px;gap:7px;align-items:center;font-size:11px;margin:9px 0}
+    .rankline .name{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25}.track{height:8px;background:#e3e0d6;min-width:0}.fill{height:100%;background:var(--green)}.pct{text-align:right}
+    .lower{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}.table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;font:11px var(--mono);text-align:left}th,td{padding:7px 6px;border-bottom:1px solid #dedbd1;vertical-align:top}th{color:var(--muted);font-weight:500}.barcell{min-width:145px}
+    .signal-label{display:block;font-size:10px;line-height:1.3;margin-bottom:4px}.mini-track{height:5px;background:#e3e0d6}.mini-fill{height:5px;background:#587761}
+    .validation{font:12px/1.6 var(--mono);margin-top:10px}.metric{font-size:34px;font-weight:700;color:var(--green);margin:14px 0 2px}.note{font-size:12px;color:var(--muted)}
+    footer{font:11px var(--mono);color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:22px}.sr{position:absolute;left:-9999px}
+    @media(max-width:700px){.wrap{padding:16px 14px 36px}.layout,.lower{grid-template-columns:1fr}.panel{padding:15px}.textarea{min-height:150px}h1{margin-top:24px}.actions button{flex:1}.tag{font-size:9px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><div class="brand">PL / ProvenanceLens</div><div class="tag">SYNTHETIC LAB · NO REAL DATA</div></header>
+    <h1>Style leaves<br> a fingerprint.</h1>
+    <p class="dek">A small, transparent experiment in stylometry. Compare a passage against six invented writing archetypes. This does not identify real language models.</p>
+    <section class="layout">
+      <article class="panel">
+        <div class="eyebrow">01 / Evidence sample</div><h2>Passage under review</h2>
+        <label class="sr" for="passage">Paste a passage to analyze</label>
+        <textarea id="passage" class="textarea" name="passage" placeholder="Paste text here. Fifteen or more words are needed for a provisional reading." aria-describedby="word-count"></textarea>
+        <div class="actions"><button class="primary" id="analyze" type="button">Analyze sample</button><button id="clear" type="button">Clear</button></div>
+        <div class="examples"><div class="examples-title">Synthetic examples</div><div class="actions exbuttons" id="examples" role="group" aria-label="Load synthetic example passages"></div></div>
+        <p class="note" id="word-count" aria-live="polite">0 words · all analysis stays in this page</p>
+      </article>
+      <article class="panel" aria-live="polite">
+        <div class="eyebrow">02 / Ranked attribution</div><div class="verdict"><strong id="verdict">Awaiting sample</strong><span class="status" id="state">SYNTHETIC · READY</span></div>
+        <div id="ranking"></div><p class="note">Relative scores across synthetic styles; not calibrated model probabilities.</p>
+      </article>
+    </section>
+    <section class="lower">
+      <article class="panel">
+        <div class="eyebrow">03 / Stylometric evidence</div><h2>Fingerprint features <span class="tag">SYNTHETIC</span></h2>
+        <div class="table-wrap" role="region" aria-label="Fingerprint feature table" tabindex="0"><table><thead><tr><th>Feature</th><th>Value</th><th>Range and direction vs top archetype</th></tr></thead><tbody id="features"><tr><td colspan="3" class="note">Analyze a passage to populate features.</td></tr></tbody></table></div>
+      </article>
+      <aside class="panel">
+        <div class="eyebrow">04 / Validation panel</div><h2>Fixed-passage self-check <span class="tag">SYNTHETIC</span></h2>
+        <div class="metric" id="accuracy">—</div><div class="note">SYNTHETIC balanced accuracy · bundled passages and invented labels</div>
+        <div class="validation" id="validation">Deterministic self-check<br>6 invented styles · no competition data</div>
+      </aside>
+    </section>
+    <footer>NO NETWORK REQUESTS · NO COMPETITION DATA · A TO F ARE INVENTED STYLE CLASSES</footer>
+  </main>
+  <script type="module">
+    import {classify,fixedPassageSyntheticSelfCheck,SYNTHETIC_EXAMPLES,FEATURE_NAMES} from './src/core.js';
+    const $=id=>document.getElementById(id), input=$('passage');
+    for(const [key,text] of Object.entries(SYNTHETIC_EXAMPLES)){
+      const button=document.createElement('button');button.type='button';button.textContent=`Style ${key}`;
+      button.addEventListener('click',()=>{input.value=text;analyze()});$('examples').append(button);
+    }
+    function analyze(){
+      const result=classify(input.value);
+      $('word-count').textContent=`${result.words} words · all analysis stays in this page`;
+      const abstainLabels={'too-short':'Too short','out-of-domain':'Out of domain','low-confidence':'Low confidence'};
+      $('state').textContent=result.abstain?`SYNTHETIC · ${abstainLabels[result.abstainReason]}`:'SYNTHETIC · PROVISIONAL';
+      $('state').classList.toggle('abstain',result.abstain);
+      $('verdict').textContent=result.abstain?'Insufficient signal':result.ranked[0].label;
+      $('ranking').replaceChildren(...result.ranked.map(r=>{
+        const row=document.createElement('div');row.className='rankline';
+        const name=document.createElement('span');name.className='name';name.textContent=r.label;
+        const track=document.createElement('div');track.className='track';
+        const fill=document.createElement('div');fill.className='fill';fill.style.width=`${Math.max(0,Math.min(100,r.prob*100))}%`;track.append(fill);
+        const pct=document.createElement('span');pct.className='pct';pct.textContent=`${(r.prob*100).toFixed(1)}%`;
+        row.append(name,track,pct);return row;
+      }));
+      const rows=FEATURE_NAMES.map(name=>{
+        const detail=result.explanations.find(item=>item.feature===name);
+        const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td'),c=document.createElement('td');
+        const label=document.createElement('span'),track=document.createElement('div'),fill=document.createElement('div');
+        a.textContent=name;b.textContent=result.features[name].toFixed(3);
+        const range=detail.rangeMax-detail.rangeMin;
+        const position=range===0?(result.features[name]>=detail.rangeMax?100:0):((result.features[name]-detail.rangeMin)/range)*100;
+        label.className='signal-label';label.textContent=`${detail.direction} top by ${Math.abs(detail.value-detail.top).toFixed(3)}`;
+        track.className='mini-track';fill.className='mini-fill';fill.style.width=`${Math.max(0,Math.min(100,position))}%`;
+        track.append(fill);c.className='barcell';c.append(label,track);tr.append(a,b,c);return tr;
+      });
+      $('features').replaceChildren(...rows);
+    }
+    $('analyze').addEventListener('click',analyze);
+    $('clear').addEventListener('click',()=>{input.value='';analyze();$('verdict').textContent='Awaiting sample'});
+    input.addEventListener('input',()=>{$('word-count').textContent=`${(input.value.match(/[\p{L}\p{N}]+/gu)||[]).length} words · all analysis stays in this page`});
+    const selfCheck=fixedPassageSyntheticSelfCheck();
+    $('accuracy').textContent=`${(selfCheck.balancedAccuracy*100).toFixed(1)}%`;
+    $('validation').textContent=`${selfCheck.passages} fixed synthetic passages · invented labels · deterministic`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# SPEC
+Event: Kaggle Name That LLM (Google LLC), $50,000 = 10×$5,000, entry 6 Jan 2027 23:59 UTC, final 13 Jan 2027 23:59 UTC, solo/teams≤5, 18+ worldwide excl. sanctioned, free, code notebook ≤9h no internet, balanced accuracy, 18 classes.
+Product: ProvenanceLens — paste a passage → stylometric fingerprint (12 features) → centroid comparison against SYNTHETIC style archetypes → ranked relative scores, out-of-domain abstain state, per-feature direction vs top archetype, fixed-passage synthetic self-check, swap-ready notebook skeleton requiring configured prompt-group CV after rules acceptance. Centroid targets are hand-set and deterministic jittered synthetic vectors produce the centroids; no passages are used for training.
+Requirements: deterministic, no deps, no network, phone-width fit, synthetic labels on every metric, tests success/failure/edge.
