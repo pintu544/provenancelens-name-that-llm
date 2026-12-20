@@ -1,5 +1,7 @@
 # ProvenanceLens
 
+**Live demo:** https://provenancelens-name-that-llm.vercel.app
+
 A browser-only stylometry demo inspired by the Kaggle **Name That LLM** event. The interactive classifier compares text with six invented style archetypes. Each archetype has hand-set feature targets; deterministic jitter around those targets produces the centroids used for comparison. It does not train on passages. The fixed-passage synthetic self-check measures only whether a few bundled example passages resemble their hand-set synthetic labels. Neither scores nor the self-check measure attribution accuracy on real models or competition data.
 
 ## Event facts in the supplied project brief
